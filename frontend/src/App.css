@@ -1,0 +1,635 @@
+/* ================================================================
+   SPORTS NEWS SCRAPER - MAIN STYLESHEET
+   ================================================================
+   
+   A modern, professional sports news application with:
+   - CSS Variables for theming
+   - Responsive grid layout
+   - Smooth animations
+   - Loading/error/empty states
+   - Mobile-first design
+   
+   ================================================================ */
+
+/* ================================================================
+   1. CSS VARIABLES & ROOT
+   ================================================================ */
+
+:root {
+  /* Color Palette */
+  --primary-color: #1a1a1a;        /* Dark background */
+  --secondary-color: #ff6b35;      /* Orange accent */
+  --accent-color: #f7931e;         /* Gold accent */
+  --text-dark: #2c3e50;           /* Dark text */
+  --text-light: #7f8c8d;          /* Light text */
+  --bg-light: #f5f6fa;            /* Light background */
+  --bg-white: #ffffff;            /* White background */
+  --error-color: #e74c3c;         /* Error red */
+  --success-color: #27ae60;       /* Success green */
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+  
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: all 0.15s ease-in-out;
+  --transition-slow: all 0.5s ease-in-out;
+  
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --font-mono: 'Courier New', monospace;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-2xl: 4rem;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-dark: #ecf0f1;
+    --text-light: #bdc3c7;
+    --bg-light: #2c3e50;
+  }
+}
+
+/* ================================================================
+   2. RESET & GENERAL STYLING
+   ================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ================================================================
+   3. APP LAYOUT
+   ================================================================ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-light);
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ================================================================
+   4. HEADER
+   ================================================================ */
+
+.header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #2c3e50 100%);
+  color: var(--bg-white);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.header-content {
+  flex: 1;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  background: linear-gradient(120deg, #ff6b35 0%, #f7931e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+/* Refresh Button */
+.refresh-btn {
+  background-color: var(--secondary-color);
+  color: var(--bg-white);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background-color: #ff5722;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+.refresh-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================================================
+   5. ARTICLES GRID
+   ================================================================ */
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-lg);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.article-card {
+  background-color: var(--bg-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* image inside card should fill width and maintain aspect ratio,
+   capped height to avoid very tall cards */
+.article-image {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.article-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-8px);
+}
+
+/* Accent bar at top of card */
+.article-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+}
+
+/* Article body */
+.article-body {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex: 1;
+}
+
+/* Article Title */
+.article-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-dark);
+}
+
+.article-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+
+.article-title a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* Article Meta Information */
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.publication-date {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Read More Link */
+.read-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--secondary-color);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transition-fast);
+  margin-top: auto;
+  padding-top: var(--spacing-sm);
+}
+
+.read-more-link:hover {
+  color: var(--accent-color);
+  gap: 0.75rem;
+}
+
+/* ================================================================
+   6. STATE CONTAINERS (Loading, Error, Empty)
+   ================================================================ */
+
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-white);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Loading State */
+.loading-state {
+  gap: var(--spacing-lg);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--bg-light);
+  border-top-color: var(--secondary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error State */
+.error-state {
+  gap: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.05) 0%, rgba(231, 76, 60, 0.02) 100%);
+  border: 2px solid rgba(231, 76, 60, 0.2);
+}
+
+.error-state h2 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+}
+
+.error-icon {
+  font-size: 3rem;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.error-message {
+  color: var(--text-light);
+  max-width: 400px;
+  font-size: 0.95rem;
+}
+
+/* Empty State */
+.empty-state {
+  gap: var(--spacing-md);
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.05) 0%, rgba(52, 152, 219, 0.02) 100%);
+  border: 2px solid rgba(52, 152, 219, 0.2);
+}
+
+.empty-state h2 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Retry Button */
+.retry-btn {
+  background-color: var(--secondary-color);
+  color: var(--bg-white);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: var(--spacing-md);
+}
+
+.retry-btn:hover {
+  background-color: #ff5722;
+  transform: translateY(-2px);
+}
+
+.retry-btn:active {
+  transform: translateY(0);
+}
+
+/* ================================================================
+   7. FOOTER
+   ================================================================ */
+
+.footer {
+  background-color: var(--primary-color);
+  color: rgba(255, 255, 255, 0.7);
+  padding: var(--spacing-lg);
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ================================================================
+   8. ANIMATIONS
+   ================================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================================================
+   8. PAGINATION
+   ================================================================ */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.pagination button {
+  background-color: var(--secondary-color);
+  color: var(--bg-white);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+/* ================================================================
+   9. RESPONSIVE DESIGN
+   ================================================================ */
+
+/* Tablet (768px - 1199px) */
+@media (max-width: 1199px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .articles-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .header-content {
+    width: 100%;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+  }
+
+  .refresh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .main-content {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .state-container {
+    min-height: 300px;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .empty-icon,
+  .error-icon {
+    font-size: 2.5rem;
+  }
+
+  .state-container h2 {
+    font-size: 1.25rem;
+  }
+
+  .article-body {
+    padding: var(--spacing-md);
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+  }
+}
+
+/* Small devices (< 480px) */
+@media (max-width: 479px) {
+  :root {
+    --spacing-lg: 1.5rem;
+    --spacing-md: 1rem;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .article-title {
+    font-size: 1rem;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer {
+    padding: var(--spacing-md);
+    font-size: 0.8rem;
+  }
+}
+
+/* ================================================================
+   10. ACCESSIBILITY
+   ================================================================ */
+
+/* Focus states for keyboard navigation */
+.refresh-btn:focus,
+.retry-btn:focus,
+.read-more-link:focus,
+.article-title a:focus {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .article-card {
+    border: 2px solid var(--text-dark);
+  }
+
+  .error-state,
+  .empty-state {
+    border-width: 2px;
+  }
+}
+
+/* ================================================================
+   11. PRINT STYLES
+   ================================================================ */
+
+@media print {
+  .header,
+  .footer,
+  .refresh-btn,
+  .retry-btn {
+    display: none;
+  }
+
+  .article-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
