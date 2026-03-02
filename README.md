@@ -47,6 +47,7 @@ A production-ready full-stack web application that:
 - **Portfolios** - Impressive project to showcase skills
 - **Production** - Ready to deploy with minimal changes
 - **Reference** - Copy patterns for your own projects
+<img width="3024" height="4386" alt="Screenshot 2026-03-02 at 16-26-03 Sports News Scraper" src="https://github.com/user-attachments/assets/ae09d53f-e32c-41d6-9239-3509e834eb65" />
 
 ---
 
@@ -55,32 +56,51 @@ A production-ready full-stack web application that:
 ### Backend Features
 
 ✅ **CNN Sports Scraper** - BeautifulSoup-based HTML parser
+
 ✅ **Smart Date Handling** - Normalizes multiple date formats to ISO 8601 UTC
+
 ✅ **Error Resilience** - Timeouts, fallbacks, graceful degradation
+
 ✅ **REST API** - Clean JSON response format
+
 ✅ **CORS Enabled** - Works with frontend on different port
+
 ✅ **Comprehensive Logging** - Debug and troubleshoot easily
+
 ✅ **Django Admin** - Manage articles through web interface
+
 ✅ **Production Ready** - Security headers, CSRF protection, etc.
 
 ### Frontend Features
 
 ✅ **React Hooks** - Modern functional components
+
 ✅ **Responsive Design** - Mobile-first approach
+
 ✅ **Loading State** - Animated spinner
+
 ✅ **Error Handling** - User-friendly error messages with retry
+
 ✅ **Empty State** - Graceful fallback messaging
+
 ✅ **Date Formatting** - Human-readable article timestamps
+
 ✅ **Smooth Animations** - Subtle CSS transitions and keyframes
+
 ✅ **Accessibility** - WCAG compliant, keyboard navigable
+
 ✅ **Zero Dependencies** - No npm packages except React and React DOM
 
 ### API Features
 
 ✅ **Single Endpoint** - GET /api/sports/today/
+
 ✅ **JSON Response** - Standard REST format
+
 ✅ **Status Codes** - Proper HTTP status handling
+
 ✅ **Error Details** - Helpful error messages
+
 ✅ **CORS Support** - Configurable origins
 
 ---
